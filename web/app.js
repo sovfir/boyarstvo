@@ -51,7 +51,7 @@ async function boot() {
     statusEl.textContent = "Загрузка движка…";
     // Версия сборки в query-параметрах — сбрасываем кэш браузера/Pages
     // при обновлении wasm или обвязки (Pages кэширует на 10 минут).
-    const BUILD = "2";
+    const BUILD = "3";
     // wasm-bindgen --target web: default-экспорт — асинхронная инициализация.
     const wasmModule = await import(`./boyarstvo.js?v=${BUILD}`);
     // Доступ для отладки/автотестов (boyarstvo_state()).

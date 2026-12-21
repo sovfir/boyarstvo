@@ -20,7 +20,7 @@ use bevy::{
     sprite_render::{Material2d, Material2dPlugin},
 };
 
-const PANORAMA_PATH: &str = "textures/panorama_hd.jpg";
+const PANORAMA_PATH: &str = "textures/panorama.jpg";
 const SHADER_PATH: &str = "shaders/panorama.wgsl";
 
 const DEG: f32 = PI / 180.0;
