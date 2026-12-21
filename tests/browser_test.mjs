@@ -125,8 +125,8 @@ async function waitReady() {
   return false;
 }
 async function state() {
-  return await evaluate(`(async () => {
-    const m = await import('./boyarstvo.js');
+  return await evaluate(`(() => {
+    const m = window.__boyarstvo;
     const s = m.boyarstvo_state();
     return { yaw: s[0], pitch: s[1], width: s[2], height: s[3], scale: s[4], vfov: s[5] };
   })()`);

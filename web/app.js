@@ -49,10 +49,15 @@ async function boot() {
   }
   try {
     statusEl.textContent = "Загрузка движка…";
+    // Версия сборки в query-параметрах — сбрасываем кэш браузера/Pages
+    // при обновлении wasm или обвязки (Pages кэширует на 10 минут).
+    const BUILD = "2";
     // wasm-bindgen --target web: default-экспорт — асинхронная инициализация.
-    const { default: init } = await import("./boyarstvo.js");
+    const wasmModule = await import(`./boyarstvo.js?v=${BUILD}`);
+    // Доступ для отладки/автотестов (boyarstvo_state()).
+    window.__boyarstvo = wasmModule;
     statusEl.textContent = "Загрузка сцены…";
-    await init();
+    await wasmModule.default(new URL(`./boyarstvo_bg.wasm?v=${BUILD}`, import.meta.url));
   } catch (error) {
     console.error(error);
     showError("Не удалось загрузить игру: " + (error && error.message ? error.message : error));
